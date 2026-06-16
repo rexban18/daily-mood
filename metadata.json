@@ -1,0 +1,8 @@
+{
+  "name": "Tower Rush Tycoon",
+  "description": "A fully functional Tower Rush Tycoon idle defense browser game",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

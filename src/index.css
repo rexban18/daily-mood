@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Baloo 2", "Fredoka", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --radius: 0.625rem;
+
+  --color-sky-1: #7ee0ff;
+  --color-sky-2: #b388ff;
+  --color-sky-3: #ff8fd1;
+  --color-ink: #1a1340;
+  --color-cream: #fff7e6;
+  --color-coin: #ffd34d;
+  --color-coin-dark: #f59e0b;
+  --color-mint: #4ade80;
+  --color-mint-dark: #16a34a;
+  --color-rose: #ff5d8f;
+  --color-rose-dark: #d6336c;
+  --color-grape: #8b5cf6;
+  --color-grape-dark: #6d28d9;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #1a1340;
+  --foreground: #ffffff;
+
+  /* Theme tokens matching previous CSS custom properties */
+  --tr-sky-1: #7ee0ff;
+  --tr-sky-2: #b388ff;
+  --tr-sky-3: #ff8fd1;
+  --tr-ink: #1a1340;
+  --tr-cream: #fff7e6;
+  --tr-coin: #ffd34d;
+  --tr-coin-dark: #f59e0b;
+  --tr-mint: #4ade80;
+  --tr-mint-dark: #16a34a;
+  --tr-rose: #ff5d8f;
+  --tr-rose-dark: #d6336c;
+  --tr-grape: #8b5cf6;
+  --tr-grape-dark: #6d28d9;
+}
+
+@keyframes tr-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes tr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes tr-shake {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-6px) rotate(-2deg);
+  }
+  40% {
+    transform: translate(6px) rotate(2deg);
+  }
+  60% {
+    transform: translate(-4px);
+  }
+  80% {
+    transform: translate(4px);
+  }
+}
+
+@keyframes tr-sparkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.tr-bob {
+  animation: 2.4s ease-in-out infinite tr-bob;
+}
+
+.tr-pop {
+  animation: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both tr-pop;
+}
+
+.tr-shake {
+  animation: 0.38s ease-in-out tr-shake;
+}
+
+.tr-sparkle {
+  animation: 1.6s ease-in-out infinite tr-sparkle;
+}
+
+.tr-press {
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.tr-press:active {
+  box-shadow: 0 2px 0 0 var(--tr-ink);
+  transform: translateY(3px);
+}
+
+.tr-shadow-ink-sm {
+  box-shadow: 0 3px 0 0 var(--tr-ink), 0 6px 12px -4px #1a134066;
+}
+
+body {
+  background: linear-gradient(180deg, #ecd3fc 0%, #b3dcfe 42%, #38a0ff 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: "Baloo 2", Fredoka, system-ui, sans-serif;
+}
